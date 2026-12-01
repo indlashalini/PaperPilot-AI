@@ -68,10 +68,44 @@ html, body, [class*="css"] {
     opacity: 1 !important;
 }
 
-/* Main layout */
-.block-container {
-    padding-top: 2rem;
-    max-width: 1250px;
+
+/* GLOBAL MAIN CONTENT TEXT VISIBILITY */
+[data-testid="stAppViewContainer"] section[data-testid="stMain"] {
+    color: #263b33 !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stAppViewContainer"] section[data-testid="stMain"] [data-testid="stMarkdownContainer"] p,
+[data-testid="stAppViewContainer"] section[data-testid="stMain"] [data-testid="stMarkdownContainer"] li,
+[data-testid="stAppViewContainer"] section[data-testid="stMain"] [data-testid="stMarkdownContainer"] span,
+[data-testid="stAppViewContainer"] section[data-testid="stMain"] h1,
+[data-testid="stAppViewContainer"] section[data-testid="stMain"] h2,
+[data-testid="stAppViewContainer"] section[data-testid="stMain"] h3,
+[data-testid="stAppViewContainer"] section[data-testid="stMain"] h4,
+[data-testid="stAppViewContainer"] section[data-testid="stMain"] label {
+    color: #263b33 !important;
+    opacity: 1 !important;
+}
+
+/* Clear, dark headings */
+[data-testid="stAppViewContainer"] section[data-testid="stMain"] h1,
+[data-testid="stAppViewContainer"] section[data-testid="stMain"] h2,
+[data-testid="stAppViewContainer"] section[data-testid="stMain"] h3 {
+    color: #173d32 !important;
+    font-weight: 700 !important;
+}
+
+/* Preserve white text in hero */
+.hero,
+.hero h1,
+.hero p {
+    color: white !important;
+}
+
+.hero p {
+    color: #d9eee5 !important;
+}
+
 }
 
 /* Hero section */
