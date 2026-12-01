@@ -27,6 +27,7 @@ st.set_page_config(
 # ---------------- CUSTOM DESIGN ----------------
 
 st.markdown("""
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
 
@@ -38,11 +39,42 @@ html, body, [class*="css"] {
     background: #f6faf8;
 }
 
+/* Main content visibility */
+[data-testid="stAppViewContainer"] {
+    background: #f6faf8;
+}
+
+[data-testid="stAppViewContainer"] .main {
+    color: #24332d !important;
+}
+
+[data-testid="stAppViewContainer"] .main .stMarkdown,
+[data-testid="stAppViewContainer"] .main .stMarkdown p,
+[data-testid="stAppViewContainer"] .main .stMarkdown li,
+[data-testid="stAppViewContainer"] .main .stMarkdown span,
+[data-testid="stAppViewContainer"] .main label,
+[data-testid="stAppViewContainer"] .main [data-testid="stCaptionContainer"] {
+    color: #263b33 !important;
+    opacity: 1 !important;
+}
+
+/* Headings */
+[data-testid="stAppViewContainer"] .main h1,
+[data-testid="stAppViewContainer"] .main h2,
+[data-testid="stAppViewContainer"] .main h3,
+[data-testid="stAppViewContainer"] .main h4 {
+    color: #173d32 !important;
+    font-weight: 700;
+    opacity: 1 !important;
+}
+
+/* Main layout */
 .block-container {
     padding-top: 2rem;
     max-width: 1250px;
 }
 
+/* Hero section */
 .hero {
     background: linear-gradient(120deg, #103b31, #18785f);
     padding: 30px;
@@ -52,16 +84,17 @@ html, body, [class*="css"] {
 }
 
 .hero h1 {
-    color: white;
+    color: white !important;
     font-size: 34px;
     margin-bottom: 8px;
 }
 
 .hero p {
-    color: #d9eee5;
+    color: #d9eee5 !important;
     font-size: 14px;
 }
 
+/* Metric cards */
 .metric-card {
     background: white;
     padding: 20px;
@@ -70,27 +103,29 @@ html, body, [class*="css"] {
 }
 
 .metric-card h2 {
-    color: #147457;
+    color: #147457 !important;
     margin: 0;
     font-size: 27px;
 }
 
 .metric-card p {
-    color: #71817a;
+    color: #52675d !important;
     font-size: 12px;
     margin-bottom: 0;
 }
 
+/* Section titles */
 .section-title {
-    color: #173d32;
+    color: #173d32 !important;
     font-size: 21px;
     font-weight: 700;
     margin-top: 20px;
 }
 
+/* Buttons */
 .stButton > button {
     background: #167b60;
-    color: white;
+    color: white !important;
     border: none;
     border-radius: 9px;
     padding: 9px 18px;
@@ -99,9 +134,10 @@ html, body, [class*="css"] {
 
 .stButton > button:hover {
     background: #105c48;
-    color: white;
+    color: white !important;
 }
 
+/* Sidebar */
 [data-testid="stSidebar"] {
     background: #102b26;
 }
@@ -109,7 +145,22 @@ html, body, [class*="css"] {
 [data-testid="stSidebar"] * {
     color: white;
 }
+
+/* Input fields */
+[data-testid="stAppViewContainer"] .main input,
+[data-testid="stAppViewContainer"] .main textarea {
+    color: #263b33 !important;
+    background: white !important;
+}
+
+/* Expanders */
+[data-testid="stAppViewContainer"] .main [data-testid="stExpander"] {
+    background: white;
+    border-color: #dce8e1;
+}
+
 </style>
+
 """, unsafe_allow_html=True)
 
 
