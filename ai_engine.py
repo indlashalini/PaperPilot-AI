@@ -1,20 +1,33 @@
 
 import os
 import time
+import streamlit as st
 from dotenv import load_dotenv
 from google import genai
 
 load_dotenv()
 
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+
+def get_setting(name, default=None):
+    value = os.getenv(name)
+    if value:
+        return value
+
+    try:
+        return st.secrets.get(name, default)
+    except Exception:
+        return default
+
+
+MODEL = get_setting("GEMINI_MODEL", "gemini-3.5-flash-lite")
 MAX_DOCUMENT_CHARS = 12000
 
 
 def get_client():
-    api_key = os.getenv("GEMINI_API_KEY")
+    api_key = get_setting("GEMINI_API_KEY")
 
     if not api_key or api_key == "paste_your_actual_api_key_here":
-        raise ValueError("Gemini API key is missing. Check your .env file.")
+        raise ValueError("Gemini API key is missing. Check your .env file or Streamlit secrets.")
 
     return genai.Client(api_key=api_key)
 
